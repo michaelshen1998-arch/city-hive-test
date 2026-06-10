@@ -108,8 +108,6 @@ function isProduct(value: unknown) : Boolean {
 // tests products controller show method, i.e. GET /products/:id
 async function verifyProductShow(id: string) {
 	const data: ProductResponse = await request(`/products/${id}`);
-	
-	console.log(data);
 
 	if (!isProduct(data)) {
 		console.error(`${JSON.stringify(data)} does not match ProductResponse interface`);
@@ -120,8 +118,6 @@ async function verifyProductShow(id: string) {
 // tests products controller index method, i.e. GET /products
 async function verifyProductIndex() {
 	const data: ProductResponse[] = (await request("/products")).products;
-
-	console.log(data);
 
 	for (const product of (data || [null])) {
 		if (!isProduct(product)) {
@@ -147,7 +143,6 @@ async function verifyCheckoutQuote() {
 		console.error(`${JSON.stringify(data)} does not match CheckoutQuoteResponse interface`);
 		process.exit(1);
 	};
-	console.log(data);
 };
 
 // tests checkouts controller complete method, i.e. POST/checkouts/complete
@@ -177,8 +172,6 @@ async function verifyCheckoutComplete() {
 		console.error("response shape does not match CheckoutCompleteResponse interface");
 		process.exit(1);
 	};
-	console.log(data);
-
 };
 
 
