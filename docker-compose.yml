@@ -9,7 +9,7 @@ services:
     environment:
       RAILS_ENV: development
       MONGODB_HOST: mongo
-      MONGODB_DATABASE: commerce_development
+      MONGODB_DATABASE: city_hive_test_development
 
   mongo:
     image: mongo:8

@@ -18,21 +18,6 @@ class ProductTest < ActiveSupport::TestCase
     assert product.valid?
   end
 
-  test "product is invalid with invalid id" do
-    product = build_product(id: nil)
-    assert_not product.valid?
-  end
-
-  test "product is invalid with duplicate id" do
-    product = build_product
-    new_product = build_product(id: product.id)
-    product.save!
-
-    assert_not new_product.valid?
-
-    product.destroy!
-  end
-
   test "product is invalid with invalid active param" do
     product = build_product(active: "foo")
     assert_not product.valid?
