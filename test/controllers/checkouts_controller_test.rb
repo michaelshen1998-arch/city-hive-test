@@ -66,7 +66,7 @@ class CheckoutsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "throws an error when building a cart with items that have invalid product_id" do
-    post "/checkouts/quote", params: { items: [ { product_id: -1 } ] }
+    post "/checkouts/quote", params: { items: [ { product_id: "-1" } ] }
 
     assert_response :bad_request
 
@@ -76,7 +76,7 @@ class CheckoutsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "throws an error when building a cart with items that have invalid quantity" do
-    post "/checkouts/quote", params: { items: [ { product_id: 1, quantity: 0 } ] }
+    post "/checkouts/quote", params: { items: [ { product_id: "1", quantity: 0 } ] }
 
     assert_response :bad_request
 
@@ -86,7 +86,7 @@ class CheckoutsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "throws an error when building a cart with items that have insufficient inventory" do
-    post "/checkouts/quote", params: { items: [ { product_id: 1, quantity: 1000 } ] }
+    post "/checkouts/quote", params: { items: [ { product_id: "1", quantity: 1000 } ] }
 
     assert_response :bad_request
 
@@ -96,7 +96,7 @@ class CheckoutsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "complete updates product inventory" do
-    post "/checkouts/complete", params: { items: [ product_id: 1, quantity: 1 ], email: Faker::Internet.unique.email }
+    post "/checkouts/complete", params: { items: [ product_id: "1", quantity: 1 ], email: Faker::Internet.unique.email }
     get "/products/1"
 
     assert_response :success
@@ -106,7 +106,7 @@ class CheckoutsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "complete successfully creates order when product_ids and quantities are valid" do
-    post "/checkouts/complete", params: { items: [ product_id: 1, quantity: 1 ], email: Faker::Internet.unique.email }
+    post "/checkouts/complete", params: { items: [ product_id: "1", quantity: 1 ], email: Faker::Internet.unique.email }
 
     assert_response :success
 
