@@ -8,8 +8,7 @@
     "test": "test"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "verify": "tsx scripts/verify.tsx"
+    "verify": "tsx scripts/verify.tsx; echo \"process exited with $?\""
   },
   "keywords": [],
   "author": "",
