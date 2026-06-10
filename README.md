@@ -1,24 +1,66 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Setting up the Application
 
-Things you may want to cover:
+### 1. Clone the repository
 
-* Ruby version
+```bash
+git clone https://github.com/michaelshen1998-arch/city-hive-test.git
+cd city-hive-test
+```
 
-* System dependencies
+### 2. Build the Docker images
 
-* Configuration
+```bash
+docker compose build
+```
 
-* Database creation
+### 3. Starting the Application
 
-* Database initialization
+Start all services:
 
-* How to run the test suite
+```bash
+docker compose up -d
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+### 4. Seed the database
 
-* Deployment instructions
+```bash
+docker compose run --rm app bin/rails db:seed
+```
 
-* ...
+---
+
+The application is available at:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## Running Unit and Integration Tests
+
+Minitest:
+
+```bash
+docker compose run --rm app bin/rails test
+```
+
+---
+
+## Setting up Verification Script
+
+```bash
+npm install
+```
+
+---
+
+## Running Verification Script
+
+```bash
+npm run verify
+```
+
+---
