@@ -6,7 +6,7 @@ class CheckoutsControllerTest < ActionDispatch::IntegrationTest
 
     product_data = [
       {
-        id: "1",
+        _id: "1",
         active: true,
         name: "zafiro anejo",
         category: "tequila",
@@ -15,7 +15,7 @@ class CheckoutsControllerTest < ActionDispatch::IntegrationTest
         inventory_count: 1
       },
       {
-        id: "2",
+        _id: "2",
         active: true,
         name: "dom perignon",
         category: "champagne",
@@ -24,7 +24,7 @@ class CheckoutsControllerTest < ActionDispatch::IntegrationTest
         inventory_count: 3
       },
       {
-        id: "3",
+        _id: "3",
         active: true,
         name: "new amsterdam",
         category: "vodka",
